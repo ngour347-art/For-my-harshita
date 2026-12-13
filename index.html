@@ -1,70 +1,96 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8e8ee">
-<title>A Little Jar of Love — For Harshita</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8e9ee">
+<title>A Little Safe Place — For Harshita</title>
 <style>
-:root{--ink:#70475b;--muted:#a5798d;--pink:#f3cbd8;--cream:#fffaf5;--rose:#d88da8}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#fff 0 8%,transparent 30%),linear-gradient(145deg,#f8e8ee,#fff6ed 55%,#f6dce5);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#d88da8 1px,transparent 1px);background-size:24px 24px}
-.wrap{width:min(680px,92%);margin:0 auto;padding:34px 0 50px;text-align:center;position:relative}
-.kicker{font:600 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
-h1{font-size:clamp(34px,8vw,56px);font-weight:normal;line-height:1.05;margin:12px 0 8px}
-.subtitle{font-size:16px;color:var(--muted);margin:0}
-.jar-area{height:260px;display:grid;place-items:center;position:relative;margin:15px 0 8px}
-.jar{width:180px;height:190px;border:4px solid #d99db2;border-radius:28px 28px 42px 42px;background:linear-gradient(110deg,rgba(255,255,255,.8),rgba(255,226,236,.72));box-shadow:inset -13px 0 20px #edc4d2,0 18px 35px #b97e9633;position:relative;cursor:pointer;transition:transform .25s}
-.jar:hover{transform:translateY(-5px) rotate(-2deg)}
-.jar:before{content:"";position:absolute;top:-17px;left:22px;width:128px;height:20px;border:4px solid #d99db2;border-radius:8px;background:#f7dbe4}
-.jar:after{content:"♡";position:absolute;inset:55px 0 auto;font-size:58px;color:#d88da8}
-.note-bit{position:absolute;font-size:25px;animation:float 3s ease-in-out infinite}
-.n1{left:calc(50% - 115px);top:42px}.n2{left:calc(50% + 92px);top:75px;animation-delay:.7s}.n3{left:calc(50% - 105px);bottom:32px;animation-delay:1.2s}
-@keyframes float{50%{transform:translateY(-10px) rotate(8deg)}}
-.instruction{font-size:15px;color:var(--muted);margin:0 0 20px}
-.notes{display:grid;gap:11px;text-align:left}
-.note{width:100%;border:1px solid #ebcbd6;border-radius:17px;background:#fffaf7d9;padding:16px 17px;color:var(--ink);font:16px Georgia,serif;cursor:pointer;box-shadow:0 5px 15px #9e6c7d12;transition:.2s}
-.note:hover{background:#fff;transform:translateY(-2px)}
-.note-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.note-head span:last-child{font:20px Arial;color:var(--rose)}
-.message{display:none;border-top:1px solid #f0dce3;margin-top:13px;padding-top:13px;line-height:1.65;font-size:16px}
-.note.open .message{display:block}
-.footer{margin-top:26px;color:var(--muted);font-size:14px;line-height:1.6}
-.signature{font-size:20px;color:var(--ink);margin-top:8px}
-.tiny{font:11px Arial,sans-serif;letter-spacing:1px;color:#b18a99;margin-top:28px}
-@media(min-width:600px){.notes{grid-template-columns:1fr 1fr}.note:last-child{grid-column:1/-1}}
+:root{--ink:#684b59;--muted:#947b87;--pink:#d88da8;--rose:#f7e3ea;--cream:#fffaf6;--lav:#eee8f7;--green:#e8f1e9}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(145deg,#f8e9ee,#fff8f2 55%,#eee9f7);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:28px 18px 56px}
+.hero{text-align:center;padding:48px 18px 30px;position:relative}
+.moon{font-size:27px;color:#c18aa4;letter-spacing:10px}
+.kicker{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#a98796;margin:18px 0 12px}
+h1{font-size:clamp(38px,8vw,62px);font-weight:normal;line-height:1.02;margin:0;color:#a96783}
+.subtitle{font-size:17px;line-height:1.7;max-width:510px;margin:18px auto 0;color:#806775}
+.name{font-style:italic;color:#bd7894}
+.note{background:rgba(255,255,255,.72);border:1px solid #f0dce5;border-radius:24px;padding:25px 24px;margin:16px 0;box-shadow:0 12px 35px rgba(130,87,108,.08)}
+.note h2{font-size:24px;font-weight:normal;text-align:center;margin:0 0 12px;color:#a96783}
+.note p{font-size:16px;line-height:1.8;margin:8px 0}
+.center{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+button{font:inherit;cursor:pointer}
+.tile{border:1px solid #f0dce5;border-radius:18px;padding:18px 14px;background:#fffafc;color:var(--ink);text-align:left;min-height:112px;transition:.2s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 8px 20px #c89aab22}
+.tile .symbol{display:block;font-size:23px;margin-bottom:9px;color:#bd7894}
+.tile strong{display:block;font-size:16px;font-weight:normal}
+.tile small{display:block;font:12px Arial,sans-serif;color:var(--muted);margin-top:5px}
+.reveal{display:none;margin-top:14px;background:#fff;border-radius:18px;padding:20px;border:1px solid #f0dce5;line-height:1.8;font-size:16px;white-space:pre-line}
+.reveal.show{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.soft{background:linear-gradient(135deg,#f9e9ef,#f4effa)}
+footer{text-align:center;color:#a58c98;font:12px Arial,sans-serif;letter-spacing:.4px;padding:28px 8px}
+.pill{display:inline-block;border-radius:30px;padding:9px 15px;background:#f7e8ee;color:#a96783;font:12px Arial,sans-serif;margin-top:14px}
+@media(max-width:480px){.grid{gap:9px}.tile{padding:15px 12px}.note{padding:21px 18px}}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="kicker">A tiny gift, made with love</div>
-  <h1>A Little Jar of Love ♡</h1>
-  <p class="subtitle">For my favourite girl, Harshita</p>
-  <section class="jar-area" aria-label="Decorative love jar">
-    <span class="note-bit n1">♡</span><span class="note-bit n2">✿</span><span class="note-bit n3">♡</span>
-    <div class="jar" title="A jar full of love"></div>
+<main>
+  <header class="hero">
+    <div class="moon">☾ ✦ ♡ ✦ ☾</div>
+    <div class="kicker">a little corner made with love</div>
+    <h1>A Little<br><span class="name">Safe Place</span></h1>
+    <p class="subtitle">For my Harshita Devi 💗<br>Whenever the world feels a little too loud, come here and take a soft pause.</p>
+    <span class="pill">No pressure. No explanations needed. Just a little comfort.</span>
+  </header>
+
+  <section class="note soft">
+    <h2>Hey, my baccha ♡</h2>
+    <p>Mujhe pata hai baccha, roz-roz ke jhagde aur ghar ka heavy mahaul aapko kitna thaka deta hoga. Kabhi kabhi bas mann karta hai ki sab shaant ho jaaye aur thodi der ke liye sukoon mil jaaye. Aapko yahan pretend karne ki zarurat nahi hai ki everything is okay. Jo feel ho raha hai, woh feel kar sakti ho. ❤️</p>
+    <p>Bas ek baat yaad rakhna, Harshita — har argument ko solve karna ya sabko khush rakhna sirf aapki responsibility nahi hai. Aapki feelings bhi utni hi important hain. Aap deserve karti ho kindness, patience aur ek aisa space jahan aap bina dare apni baat keh sako.</p>
+    <p>Abhi ke liye thoda sa pause le lo, meri jaan. Paani pi lena, apni favourite song laga lena, ya bas kuch der shaanti se baith jaana. You don't have to figure everything out today. Ek-ek cheez, slowly. 🥺</p>
+    <p class="center">Aur jab bhi mann heavy ho, mujhse baat kar lena. Main aapko judge nahi karunga, rush nahi karunga — bas patiently sununga. Aapko sab kuch akele handle nahi karna hai, baccha. I'm here for you. ❤️</p>
   </section>
-  <p class="instruction">Pick a little note whenever you need a bit of love.</p>
-  <section class="notes">
-    <button class="note" type="button"><span class="note-head"><span>🥺 When you feel low</span><span>＋</span></span><span class="message">Mera baccha, aaj agar kuch bhi achha nahi lag raha toh koi baat nahi. Har din perfect hona zaroori nahi hai. Aap apna time lijiye. Aap bahut precious hain aur aapki feelings bhi. ❤️</span></button>
-    <button class="note" type="button"><span class="note-head"><span>🏡 When you miss home</span><span>＋</span></span><span class="message">I know kabhi-kabhi ghar ki yaad bahut aati hai. Kaash main aapka din thoda easy bana pata. Tab tak yaad rakhiye, aapko apni feelings akele handle nahi karni hain. ❤️</span></button>
-    <button class="note" type="button"><span class="note-head"><span>🌷 When you feel stressed</span><span>＋</span></span><span class="message">Meri hardworking girl, ek waqt par ek hi cheez. Aapko sab kuch aaj hi figure out nahi karna. Thoda rest bhi zaroori hai. I am proud of your efforts. 🥹</span></button>
-    <button class="note" type="button"><span class="note-head"><span>🌙 When you miss me</span><span>＋</span></span><span class="message">Aankhein band karke ek baar imagine kariye ki main aapko keh raha hoon: meri devi, I miss you toooo! Sending you unlimited virtual kisses and pyaar. 😚❤️</span></button>
-    <button class="note" type="button"><span class="note-head"><span>🎀 When you need a smile</span><span>＋</span></span><span class="message">Excuse me madammmm! Aapki smile kidhar gayi? Complaint karni padegi! Itni pyaari smile chhupakar rakhna allowed nahi hai. Ab ek chhoti si smile toh banti hai. 😋❤️</span></button>
+
+  <section>
+    <h2 style="font-weight:normal;text-align:center;color:#a96783;font-size:25px;margin:30px 0 8px">Open whichever you need today</h2>
+    <p class="center" style="color:#947b87;font-size:14px;margin:0 0 18px">A tiny note for different kinds of days.</p>
+    <div class="grid" style="display:block">
+      <details class="note" style="margin:10px 0">
+        <summary style="cursor:pointer;color:#a96783;font-size:18px">♡ When you're sad</summary>
+        <p>Mera pyaara baccha, aaj dil udaas hai toh khudko force mat karo ki abhi ke abhi sab theek feel karna hai. Aap jo feel kar rahi ho, woh matter karta hai. Thoda rest kar lo, apne aap se pyaar se baat karo. You don't have to be strong every single moment. Jab mann kare, main sunne ke liye yahin hoon. ❤️</p>
+      </details>
+      <details class="note" style="margin:10px 0">
+        <summary style="cursor:pointer;color:#a96783;font-size:18px">☁ After a difficult day</summary>
+        <p>Aaj ghar mein jo bhi hua, uska saara weight apne mann par lekar mat baithna, okay? Har baat ka jawab abhi dena zaroori nahi, aur sabko khush rakhna akele aapki responsibility nahi hai. Thodi der apne liye nikaalo — favourite song, chai, ya bas quiet time. You deserve a little peace too, meri jaan. 🥺</p>
+      </details>
+      <details class="note" style="margin:10px 0">
+        <summary style="cursor:pointer;color:#a96783;font-size:18px">✉ When you miss me</summary>
+        <p>Meri Devi, agar meri yaad aa rahi hai toh imagine karo hum dono apni usual random baatein kar rahe hain. No pressure, no serious topic — bas thodi masti, thodi hasi aur lots of pyaar. Door hain, but whenever you feel like talking, I'm just a message away. Sending you the warmest hug in words. 💗</p>
+      </details>
+      <details class="note" style="margin:10px 0">
+        <summary style="cursor:pointer;color:#a96783;font-size:18px">☾ Before you sleep</summary>
+        <p>Mera baccha, aaj ka din jaisa bhi tha, ab khudko thoda rest do. Jo baatein aaj solve nahi hui, unhe kal dekhenge. Aapne aaj jitna handle kiya, filhaal utna enough hai. Thoda paani pi lena, phone side mein rakh dena aur araam se so jaana. Kal ek nayi subah hogi. Good night, meri Devi. ☾</p>
+      </details>
+    </div>
   </section>
-  <div class="footer">No need to be okay all the time, baccha.<br>Just take things one little moment at a time.</div>
-  <div class="signature">Always sending you love, ♡<br>Your baby</div>
-  <div class="tiny">MADE ESPECIALLY FOR HARSHITA</div>
+
+  <section class="note">
+    <h2>A tiny reset, just for you 🌷</h2>
+    <p class="center">If you feel up to it, try this little pause:</p>
+    <p>1. Take a few slow, comfortable breaths.<br>2. Sip a little water.<br>3. Put on one song that feels familiar.<br>4. Give yourself permission not to solve everything right now.</p>
+    <p class="center" style="color:#a96783">You are allowed to take a break, baccha.</p>
+  </section>
+
+  <section class="note soft center">
+    <h2>One last thing ♡</h2>
+    <p>You don't have to earn care by being cheerful, quiet, or strong all the time. Even on the days when you're overwhelmed, you deserve patience and love.</p>
+    <p style="font-size:20px;color:#a96783;font-style:italic">A little more peace for my Devi. Always. 💗</p>
+    <p style="font:12px Arial,sans-serif;color:#a58c98;margin-top:18px">Made especially for you, with love.</p>
+  </section>
+  <footer>☾ take your time · breathe gently · you matter ☾</footer>
 </main>
-<script>
-document.querySelectorAll('.note').forEach(button=>{
-  button.addEventListener('click',()=>{
-    const wasOpen=button.classList.contains('open');
-    button.classList.toggle('open');
-    button.querySelector('.note-head span:last-child').textContent=wasOpen?'＋':'−';
-  });
-});
-</script>
+
 </body>
 </html>
