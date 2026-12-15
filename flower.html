@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05030a">
+<title>For Harshita ❤️</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow-x:hidden;background:#05030a;color:#ffe8f4;font-family:Georgia,serif}
+body{min-height:100svh}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.overlay{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(env(safe-area-inset-top) + 25px) 18px 30px;pointer-events:none}
+h1{font-size:clamp(30px,8vw,44px);font-weight:500;letter-spacing:.02em;margin:5px 0 10px;text-shadow:0 0 18px #ff6cb8}
+.sub{font:500 11px/1.8 system-ui,sans-serif;letter-spacing:.34em;color:#f4c4dc;margin:0}
+.spacer{flex:1;min-height:360px}
+.tag{font:500 11px/1.8 system-ui,sans-serif;letter-spacing:.28em;color:#f8c8e0;margin:0 0 14px}
+button{pointer-events:auto;border:1px solid #ff8dc5;border-radius:40px;padding:14px 27px;background:rgba(38,8,29,.8);color:#ffe7f3;font-size:15px;box-shadow:0 0 22px #ff5ca955}
+.note{font:14px system-ui,sans-serif;color:#d9b6ca;margin:13px 0 24px}
+.letter{pointer-events:auto;max-width:560px;width:100%;padding:22px 20px 25px;border:1px solid #a84b7c;border-radius:24px;background:rgba(20,7,19,.94);box-shadow:0 0 30px #d43d8850;text-align:left;line-height:1.75;font-size:16px;margin-bottom:20px}
+.letter h2{text-align:center;font-weight:500;font-size:26px;margin:0 0 14px;color:#ffd4e8}
+.letter p{margin:0 0 13px}
+[hidden]{display:none!important}
+.hint{font:11px system-ui,sans-serif;color:#a98b9e;margin-top:8px}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="A glowing 3D flower made from love messages"></canvas>
+<div class="overlay">
+  <h1>For my Harshita ❤️</h1>
+  <p class="sub">22,000 LITTLE WAYS TO SAY I LOVE YOU</p>
+  <div class="spacer"></div>
+  <p class="tag">117 LANGUAGES · ONE FEELING</p>
+  <button id="letterBtn">Open your letter 💗</button>
+  <p class="note">A flower made from every “I love you”.</p>
+  <section class="letter" id="letter" hidden>
+    <h2>My dearest Harshita ❤️</h2>
+    <p>If I could turn all my love for you into flowers, I'd create an entire universe of them, and still there wouldn't be enough to express how much you mean to me.</p>
+    <p>Aap meri life ka woh beautiful part ho jiske aane se everything feels a little more special. I don't know what I did to deserve someone like you, but I'm so grateful that I get to love you.</p>
+    <p>I hope you never forget how precious you are to me. On your happiest days, your difficult days, and all the ordinary days in between, I want you to know that you are loved, appreciated and cherished.</p>
+    <p>And if I had to choose you in a thousand different lifetimes, I'd still find my way to you, every single time.</p>
+    <p><strong>22,000 times I LOVE YOU, my favourite person. And every single one means it.</strong></p>
+    <p style="text-align:center;color:#ffc5e0">In every language, in every flower, in every lifetime… it's always you, Harshita. ❤️</p>
+  </section>
+  <p class="hint">Turn your phone for a closer look at the flower</p>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const canvas=document.querySelector('#scene');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x05030a);
+const camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);
+camera.position.set(0,2.0,10.8);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.45;
+scene.add(new THREE.AmbientLight(0xffffff,1.35));
+const key=new THREE.PointLight(0xff9acb,95,18);key.position.set(-2,5,4);scene.add(key);
+const fill=new THREE.PointLight(0xff3c9a,55,16);fill.position.set(3,2,1);scene.add(fill);
+const greenLight=new THREE.PointLight(0x4cff9a,25,12);greenLight.position.set(1,-2,2);scene.add(greenLight);
+
+const flower=new THREE.Group();scene.add(flower);
+flower.position.set(0,1.05,0);
+const phrase='I LOVE YOU  ·  TE AMO  ·  JE T’AIME  ·  사랑해  ·  我爱你  ·  أحبك  ·  אני אוהב אותך  ·  Я ТЕБЯ ЛЮБЛЮ  ·  प्यार है  ·  愛してる  ·  EU TE AMO  ·  TI AMO  ·  ICH LIEBE DICH  ·  Σ’ΑΓΑΠΩ  ·  ANI OHEV OTACH';
+
+function petalTexture(index){
+  const c=document.createElement('canvas');c.width=512;c.height=512;
+  const x=c.getContext('2d');
+  x.clearRect(0,0,512,512);
+  x.save();
+  x.beginPath();
+  x.moveTo(256,500);
+  x.bezierCurveTo(60,390,15,150,256,18);
+  x.bezierCurveTo(497,150,452,390,256,500);
+  x.closePath();x.clip();
+  const g=x.createLinearGradient(80,500,420,0);
+  g.addColorStop(0,'#8e174d');g.addColorStop(.35,index%2?'#ff4d9e':'#ff79b9');g.addColorStop(.72,'#ffc0df');g.addColorStop(1,'#a52263');
+  x.fillStyle=g;x.fillRect(0,0,512,512);
+  x.globalAlpha=.42;
+  for(let row=0;row<19;row++){
+    x.font='bold 12px Arial';x.fillStyle=row%2?'#fff0f8':'#6d1645';
+    const line=(phrase+'  ').repeat(3);
+    x.fillText(line,-10,30+row*26);
+  }
+  x.globalAlpha=.75;
+  const shine=x.createRadialGradient(170,110,5,230,200,300);
+  shine.addColorStop(0,'rgba(255,255,255,.55)');shine.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle=shine;x.fillRect(0,0,512,512);
+  x.restore();
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+function makePetal(index,angle,ring,scale){
+  const geom=new THREE.BufferGeometry(),pos=[],uv=[],idx=[];
+  const rows=24,cols=14;
+  for(let i=0;i<=rows;i++){
+    const u=i/rows;
+    for(let j=0;j<=cols;j++){
+      const v=j/cols*2-1;
+      const w=(.10+Math.pow(Math.sin(Math.PI*u),.78)*.78)*scale;
+      const xx=v*w;
+      const yy=u*1.65*scale;
+      const zz=(.16*Math.sin(Math.PI*u)+.25*v*v-.10)*scale;
+      pos.push(xx,yy,zz);uv.push(j/cols,1-u);
+    }
+  }
+  for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){
+    const a=i*(cols+1)+j,b=a+cols+1;
+    idx.push(a,b,a+1,b,b+1,a+1);
+  }
+  geom.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  geom.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  geom.setIndex(idx);geom.computeVertexNormals();
+  const mat=new THREE.MeshStandardMaterial({map:petalTexture(index),side:THREE.DoubleSide,roughness:.48,metalness:.04,transparent:true});
+  const mesh=new THREE.Mesh(geom,mat);
+  mesh.rotation.y=angle;
+  mesh.rotation.x=-.35-ring*.12;
+  mesh.rotation.z=(ring===0?-.08:.10)*Math.sin(angle*2);
+  mesh.position.set(Math.cos(angle)*ring*.29,ring*.08,Math.sin(angle)*ring*.20);
+  mesh.scale.set(1,1,1);
+  flower.add(mesh);
+}
+let k=0;
+for(let ring=0;ring<3;ring++){
+  const count=[7,9,11][ring];
+  for(let i=0;i<count;i++){
+    makePetal(k++,i/count*Math.PI*2+(ring%2)*.22,ring===0?.22:ring===1?.72:1.02,ring===0?.83:ring===1?.96:1.04);
+  }
+}
+// Bright rose-gold centre
+const core=new THREE.Mesh(new THREE.SphereGeometry(.34,32,24),new THREE.MeshStandardMaterial({color:0xff83bd,emissive:0x9d174e,emissiveIntensity:1.15,metalness:.2,roughness:.3}));
+core.position.y=.32;flower.add(core);
+
+// stem
+const stemMat=new THREE.MeshStandardMaterial({color:0x178d50,emissive:0x063d22,emissiveIntensity:.35,roughness:.55});
+const stem=new THREE.Mesh(new THREE.CylinderGeometry(.055,.085,3.5,16),stemMat);
+stem.position.set(0,-1.65,0);stem.rotation.z=-.035;flower.add(stem);
+function leaf(side,y,rot){
+ const shape=new THREE.Shape();shape.moveTo(0,0);shape.quadraticCurveTo(.65,.62,1.35,.08);shape.quadraticCurveTo(.72,-.48,0,0);
+ const geo=new THREE.ShapeGeometry(shape,24);
+ const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x24bd69,emissive:0x075b2e,emissiveIntensity:.55,side:THREE.DoubleSide,roughness:.6}));
+ mesh.position.set(0,y,0);mesh.rotation.set(.25,side*.25,rot);mesh.scale.set(side,side,side);flower.add(mesh);
+ const vein=new THREE.Mesh(new THREE.CylinderGeometry(.012,.018,1.1,7),new THREE.MeshStandardMaterial({color:0x8affb0,emissive:0x1b743d,emissiveIntensity:.4}));
+ vein.position.set(side*.55,y+.02,.025);vein.rotation.z=-rot;vein.scale.y=1;flower.add(vein);
+}
+leaf(1,-1.1,.55);leaf(-1,-2.0,-.55);
+
+// soft floating sparkles
+const starsGeo=new THREE.BufferGeometry(),stars=[];
+for(let i=0;i<380;i++)stars.push((Math.random()-.5)*9,(Math.random()-.5)*9,(Math.random()-.5)*5-1);
+starsGeo.setAttribute('position',new THREE.Float32BufferAttribute(stars,3));
+const starMat=new THREE.PointsMaterial({color:0xffb6dc,size:.025,transparent:true,opacity:.8});
+const starsMesh=new THREE.Points(starsGeo,starMat);scene.add(starsMesh);
+
+function resize(){camera.aspect=innerWidth/innerHeight;camera.position.z=innerWidth<600?11.8:10.8;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));}
+addEventListener('resize',resize);
+let last=0;
+function animate(t){
+ requestAnimationFrame(animate);
+ const s=t*.00035;
+ flower.rotation.y=Math.sin(s)*.20;
+ flower.rotation.x=Math.sin(s*.7)*.035;
+ starsMesh.rotation.y=s*.12;
+ renderer.render(scene,camera);
+}
+requestAnimationFrame(animate);
+
+document.querySelector('#letterBtn').addEventListener('click',()=>{
+ const letter=document.querySelector('#letter');letter.hidden=!letter.hidden;
+ document.querySelector('#letterBtn').textContent=letter.hidden?'Open your letter 💗':'Close your letter 💗';
+ if(!letter.hidden)letter.scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
